@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COIN TAP</title>
+<style>
+body {
+  margin: 0;
+  background: #10101d;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+h1 { color: gold; margin-top: 35px; }
+.balance {
+  font-size: 32px;
+  color: gold;
+  margin: 30px;
+}
+.coin {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff09a,#d99b00);
+  border: 8px solid #a87500;
+  color: #704500;
+  font-size: 65px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 35px #e9ad28;
+}
+.coin:active { transform: scale(.92); }
+p { color: #aaa; }
+</style>
+</head>
+<body>
+<h1>🪙 COIN TAP</h1>
+<p>Your balance</p>
+<div class="balance" id="balance">0</div>
+<button class="coin" onclick="tap()">C</button>
+<p>Tap the coin to collect points!</p>
+<script>
+let balance = Number(localStorage.getItem("coinBalance")) || 0;
+
+function update() {
+  document.getElementById("balance").innerText = balance;
+}
+
+function tap() {
+  balance++;
+  localStorage.setItem("coinBalance", balance);
+  update();
+}
+
+update();
+</script>
+</body>
+</html>
